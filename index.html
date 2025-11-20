@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guia da Coleta Perfeita — Coleta de Exames Laboratoriais</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configuração do Tailwind -->
+  <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Open Sans', 'sans-serif'],
+                    heading: ['Montserrat', 'sans-serif'],
+                },
+                colors: {
+                    'main-blue': '#247BA0', // Azul primário (do logo)
+                    'accent-yellow': '#FFD700', // Amarelo para destaque
+                    'light-bg': '#F4F7F9',
+                    'dark-text': '#333333',
+                }
+            }
+        }
+    }
+  </script>
+
+  <!-- CSS Customizado (Combinado de style.css) -->
+  <style>
+    /* Base Reset e Variáveis */
+    body {
+        font-family: 'Open Sans', sans-serif;
+        color: #333333;
+        line-height: 1.6;
+        background-color: #ffffff;
+    }
+    h1, h2, h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        color: #247BA0;
+    }
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; margin-bottom: 0.5rem; }
+
+    /* Layout Geral */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    .section-padded {
+        padding: 4rem 0;
+    }
+    .alt-bg {
+        background-color: #F4F7F9;
+    }
+    .muted {
+        color: #6B7280; /* gray-500 */
+        margin-bottom: 2rem;
+    }
+    .note, .callout {
+        border-radius: 0.75rem; /* rounded-xl */
+        padding: 1rem 1.5rem;
+        margin-top: 2rem;
+    }
+    .note {
+        background-color: #E0F2F1; /* Cor suave de nota */
+        border-left: 5px solid #009688;
+    }
+    .callout {
+        background-color: #FEF3C7; /* Cor suave de alerta */
+        border-left: 5px solid #FBBF24;
+    }
+    .small { font-size: 0.9rem; }
+
+    /* Header e Navegação */
+    .site-header {
+        background-color: #FFFFFF;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+    .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: #247BA0;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+    }
+    .logo-text { margin-left: 0.5rem; }
+
+    .main-nav ul {
+        display: none; /* Oculto por padrão em mobile */
+        list-style: none;
+        padding: 0;
+    }
+    .main-nav a {
+        display: block;
+        padding: 0.5rem 1rem;
+        color: #333333;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.3s;
+    }
+    .main-nav a:hover {
+        color: #247BA0;
+    }
+
+    /* Botão Hamburger */
+    .nav-toggle {
+        background: none;
+        border: none;
+        padding: 0.5rem;
+        cursor: pointer;
+        display: block;
+        z-index: 60;
+    }
+    .hamburger {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #333333;
+        position: relative;
+        transition: all 0.3s ease-in-out;
+    }
+    .hamburger::before, .hamburger::after {
+        content: '';
+        position: absolute;
+        width: 24px;
+        height: 2px;
+        background: #333333;
+        transition: all 0.3s ease-in-out;
+    }
+    .hamburger::before { top: -8px; }
+    .hamburger::after { top: 8px; }
+
+    /* Estado Aberto do Menu */
+    .main-nav.open ul {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    .main-nav.open a {
+        padding: 1rem 1rem;
+        border-bottom: 1px solid #F4F7F9;
+    }
+
+    /* Media Query para Desktop */
+    @media (min-width: 768px) {
+        .nav-toggle { display: none; }
+        .main-nav ul {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .main-nav a {
+            padding: 0;
+            margin-top: 0;
+        }
+        .main-nav.open ul {
+            position: static;
+            box-shadow: none;
+        }
+    }
+
+    /* Botões (CTAs) */
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: all 0.3s;
+    }
+    .primary {
+        background-color: #247BA0;
+        color: #FFFFFF;
+        border: 2px solid #247BA0;
+    }
+    .primary:hover {
+        background-color: #1a5e7b;
+    }
+    .outline {
+        background-color: transparent;
+        color: #247BA0;
+        border: 2px solid #247BA0;
+    }
+    .outline:hover {
+        background-color: #247BA01A; /* 10% opacity */
+    }
+
+    /* HERO Section */
+    .hero {
+        background-color: #F4F7F9;
+        padding: 6rem 0;
+    }
+    .hero-grid {
+        display: grid;
+        gap: 2rem;
+        align-items: center;
+    }
+    @media (min-width: 768px) {
+        .hero-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+    .lead {
+        font-size: 1.25rem;
+        font-weight: 400;
+        margin-top: 1rem;
+        margin-bottom: 2rem;
+    }
+    .hero-ctas {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .hero-media img {
+        width: 100%;
+        height: auto;
+        border-radius: 1rem;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Cards - Jejum */
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    .card {
+        background-color: #FFFFFF;
+        padding: 2rem;
+        border-radius: 1rem;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-top: 5px solid #247BA0;
+        transition: transform 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+    .card-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+    .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #333333;
+    }
+    .card p {
+        color: #6B7280;
+    }
+
+    /* Sample Grid - Tipos de Amostras */
+    .sample-grid {
+        display: grid;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+    @media (min-width: 768px) {
+        .sample-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+    @media (min-width: 1024px) {
+        .sample-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+    .sample {
+        background-color: #FFFFFF;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        border: 1px solid #E5E7EB;
+    }
+    .sample-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+    .sample h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.75rem;
+    }
+    .sample ol, .sample ul {
+        padding-left: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    /* Lista de Erros */
+    .error-list {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+        font-size: 1.1rem;
+        line-height: 2;
+        margin-top: 2rem;
+    }
+    .error-list strong {
+        color: #C53030; /* Vermelho forte */
+        font-weight: 700;
+    }
+
+    /* Tabela dos Tubos */
+    .table-wrap {
+        overflow-x: auto;
+    }
+    .tube-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 2rem;
+        font-size: 0.95rem;
+        min-width: 600px;
+    }
+    .tube-table th, .tube-table td {
+        border: 1px solid #E5E7EB;
+        padding: 0.75rem;
+        text-align: left;
+    }
+    .tube-table th {
+        background-color: #247BA0;
+        color: #FFFFFF;
+        font-weight: 600;
+    }
+    .tube-table tbody tr:nth-child(even) {
+        background-color: #F9FAFB;
+    }
+    .tube-table caption {
+        caption-side: top;
+        text-align: left;
+        font-style: italic;
+        color: #6B7280;
+        margin-bottom: 0.5rem;
+    }
+
+    .cap-color {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+    }
+    .cap {
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        margin-right: 0.75rem;
+        border: 2px solid #333;
+        display: inline-block;
+        flex-shrink: 0;
+    }
+    /* Cores das Tampas */
+    .roxa { background-color: #A020F0; border-color: #791AA1; }
+    .azul { background-color: #00BFFF; border-color: #008CBA; }
+    .verde { background-color: #3CB371; border-color: #2E8B57; }
+    .amarelo { background-color: #FFD700; border-color: #FFA500; }
+    .vermelho { background-color: #FF4500; border-color: #B22222; }
+
+    /* Footer */
+    .site-footer {
+        background-color: #333333;
+        color: #CCCCCC;
+        padding: 2rem 0;
+    }
+    .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    .footer-links {
+        display: flex;
+        gap: 1rem;
+        list-style: none;
+        padding: 0;
+    }
+    .footer-links a {
+        color: #CCCCCC;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .footer-links a:hover {
+        color: #247BA0;
+    }
+    @media (min-width: 768px) {
+        .footer-inner {
+            flex-direction: row;
+            text-align: left;
+        }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Guia da Coleta Perfeita">
+        <!-- simple svg logo -->
+        <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="#247BA0" d="M7 2h6v2H7zM9 4h2v16H9zM5 20h10v2H5zM17 6l-1 6h2l-1-6z"/>
+        </svg>
+        <span class="logo-text">Guia da Coleta Perfeita</span>
+      </a>
+
+      <button class="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menu">
+        <span class="hamburger"></span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" role="navigation" aria-label="Menu principal">
+        <ul>
+          <li><a href="#home">Início</a></li>
+          <li><a href="#jejum">Jejum & Preparos</a></li>
+          <li><a href="#tipos">Tipos de Amostras</a></li>
+          <li><a href="#erros">Erros Comuns</a></li>
+          <li><a href="#tabela">Tabela dos Tubos</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Guia da Coleta Perfeita</h1>
+          <p class="lead">Tudo o que você precisa saber para realizar coletas laboratoriais seguras, corretas e confiáveis — orientações para estudantes e profissionais de Biomedicina.</p>
+          <div class="hero-ctas">
+            <a href="#jejum" class="btn primary">Começar agora</a>
+            <a href="#tabela" class="btn outline">Ver tabela dos tubos</a>
+          </div>
+        </div>
+
+        <div class="hero-media" role="img" aria-label="Laboratório limpo com tubos de ensaio">
+          <!-- placeholder image -->
+          <img src="https://placehold.co/900x600/247BA0/FFFFFF?text=Laboratório+e+Amostras" alt="Laboratório clean com tubos" />
+        </div>
+      </div>
+    </section>
+
+    <!-- JEJUM -->
+    <section id="jejum" class="section section-padded">
+      <div class="container">
+        <h2>Jejum & Preparos</h2>
+        <p class="muted">Orientações rápidas para preparar pacientes antes da coleta.</p>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-icon">⏱</div>
+            <h3>Jejum padrão</h3>
+            <p>Glicemia, perfil lipídico e alguns hormônios: jejum de 8–12 horas.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💧</div>
+            <h3>Hidratação</h3>
+            <p>Manter boa hidratação facilita a coleta — salvo orientação contrária.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🚫</div>
+            <h3>Evitar</h3>
+            <p>Álcool, fumo e exercícios intensos 24h antes podem alterar resultados.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💊</div>
+            <h3>Medicamentos</h3>
+            <p>Informe sempre medicamentos ou suplementos ao profissional.</p>
+          </article>
+        </div>
+
+        <div class="note">
+          <strong>Obs:</strong> quando houver dúvida, seguir a orientação do laboratório que processará a amostra.
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPOS DE AMOSTRAS -->
+    <section id="tipos" class="section alt-bg">
+      <div class="container">
+        <h2>Tipos de Amostras & Como Coletar</h2>
+        <p class="muted">Passo a passo para as coletas mais frequentes.</p>
+        
+        <div class="sample-grid">
+          <article class="sample">
+            <div class="sample-icon">🩸</div>
+            <h3>Sangue (Punção Venosa)</h3>
+            <ol>
+              <li>Confirmar o pedido médico e identificar o paciente.</li>
+              <li>Higienizar, escolher o tubo correto e realizar a punção.</li>
+              <li>Homogeneizar suavemente os tubos e identificá-los.</li>
+            </ol>
+          </article>
+
+          <article class="sample">
+            <div class="sample-icon">🚽</div>
+            <h3>Urina (Jato Médio)</h3>
+            <ul>
+              <li>Higienizar a região genital antes da coleta.</li>
+              <li>Descartar o primeiro jato e coletar o jato médio em recipiente estéril.</li>
+              <li>Levar ao laboratório em até 2 horas (ou refrigerar se necessário).</li>
+            </ul>
+          </article>
+
+          <article class="sample">
+            <div class="sample-icon">💩</div>
+            <h3>Fezes</h3>
+            <p>Coletar porções representativas em recipiente limpo e seco. Não misturar com urina. Seguir orientações específicas para exames parasitológicos.</p>
+          </article>
+
+          <article class="sample">
+            <div class="sample-icon">🧴</div>
+            <h3>Swab (nasal/orofaríngeo)</h3>
+            <p>Usar EPI adequado, rotacionar o swab suavemente na área de coleta e armazenar imediatamente no meio de transporte (e temperatura) adequado para a análise viral/bacteriana.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ERROS COMUNS -->
+    <section id="erros" class="section section-padded">
+      <div class="container">
+        <h2>Erros Pré-Analíticos Comuns</h2>
+        <p class="muted">Estes problemas são responsáveis por grande parte dos resultados inválidos, exigindo recoleta.</p>
+
+        <ul class="error-list">
+          <li><strong>Não respeitar o jejum</strong> — altera glicemia, lipídios e resultados hormonais.</li>
+          <li><strong>Identificação incorreta</strong> — risco grave e inaceitável de diagnóstico errado.</li>
+          <li><strong>Uso de recipiente doméstico</strong> — contamina a amostra (principalmente urina e fezes).</li>
+          <li><strong>Transporte inadequado</strong> — calor, congelamento ou tempo excessivo afetam a estabilidade.</li>
+          <li><strong>Torniquete por muito tempo</strong> — causa hemoconcentração e pode alterar proteínas e eletrólitos.</li>
+          <li><strong>Hemólise ou Lipemia</strong> — Causam interferência colorimétrica nos testes.</li>
+        </ul>
+        
+        <div class="callout">
+          <strong>Dica:</strong> crie um checklist rápido para cada tipo de coleta — vai ajudar a evitar erros.
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TABELA DOS TUBOS -->
+    <section id="tabela" class="section alt-bg">
+      <div class="container">
+        <h2>Tabela dos Tubos</h2>
+        <p class="muted">Resumo visual para consulta rápida e para garantir a Ordem de Coleta correta.</p>
+        
+        <div class="table-wrap">
+          <table class="tube-table" aria-describedby="tabelaDescritiva">
+            <caption id="tabelaDescritiva">Cores de tampas, aditivos e principais exames</caption>
+            <thead>
+              <tr>
+                <th>Cor da Tampa</th>
+                <th>Aditivo</th>
+                <th>Principais Exames</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cap-color"><span class="cap azul" aria-hidden="true"></span> Azul</td>
+                <td>Citrato de Sódio</td>
+                <td>Coagulação: Tempo de protrombina (TP), TTPA, Fibrinogênio</td>
+              </tr>
+              <tr>
+                <td class="cap-color"><span class="cap amarelo" aria-hidden="true"></span> Amarelo</td>
+                <td>Gel Separador / Ativador de Coágulo</td>
+                <td>Sorologia (HIV, Hepatites), Imunologia, Bioquímica (exceto íons)</td>
+              </tr>
+              <tr>
+                <td class="cap-color"><span class="cap vermelho" aria-hidden="true"></span> Vermelho</td>
+                <td>Sem aditivo (tubo seco) ou ativador de coágulo</td>
+                <td>Sorologia, tipagem sanguínea (confirmação), Cross-match</td>
+              </tr>
+              <tr>
+                <td class="cap-color"><span class="cap verde" aria-hidden="true"></span> Verde</td>
+                <td>Heparina (Lítio ou Sódio)</td>
+                <td>Bioquímica, Gases do Sangue, Cariótipo</td>
+              </tr>
+              <tr>
+                <td class="cap-color"><span class="cap roxa" aria-hidden="true"></span> Roxa</td>
+                <td>EDTA (Ácido Etilenodiaminotetracético)</td>
+                <td>Hematologia: Hemograma, Contagem de Plaquetas, Hemoglobina Glicada (A1C)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">
+            A *Ordem de Coleta* é fundamental para evitar contaminação cruzada de aditivos. A ordem padrão é: Frasco de Hemocultura &rarr; Tubo com Citrato (Azul) &rarr; Tubo Seco/Gel (Amarelo/Vermelho) &rarr; Tubo com Heparina (Verde) &rarr; Tubo com EDTA (Roxo).
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section section-padded">
+      <div class="container small">
+        <h2>Sobre o Projeto</h2>
+        <p>Projeto acadêmico - Disciplina: Itinerário<br>
+        Autora: <strong>Camilly Vitória</strong> — Curso de Biomedicina. Objetivo: reduzir erros pré-analíticos por meio de informação acessível e prática para estudantes e novos profissionais da área.</p>
+
+        <p class="muted">O conteúdo é baseado em diretrizes da SBPC/ML (Sociedade Brasileira de Patologia Clínica/Medicina Laboratorial) e CLSI (Clinical and Laboratory Standards Institute).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>Guia da Coleta Perfeita</strong> — Projeto acadêmico de Biomedicina</p>
+        <p class="small">Feito por Camilly Vitória • Unipê • 2025</p>
+      </div>
+
+      <nav aria-label="Links do rodapé">
+        <ul class="footer-links">
+          <li><a href="#home">Início</a></li>
+          <li><a href="#jejum">Jejum</a></li>
+          <li><a href="#tabela">Tabela</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Small JS for nav toggle + smooth scroll -->
+  <script>
+    (function(){
+      const navToggle = document.querySelector('.nav-toggle');
+      const nav = document.getElementById('main-nav');
+
+      navToggle.addEventListener('click', function(){
+        const expanded = this.getAttribute('aria-expanded') === 'true' || false;
+        this.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('open');
+      });
+
+      // Smooth scroll for internal anchors
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e){
+          const target = document.querySelector(this.getAttribute('href'));
+          // Get the height of the fixed header
+          const headerHeight = document.querySelector('.site-header').offsetHeight;
+
+          if (target) {
+            e.preventDefault();
+            // Scroll to the target, adjusting for the fixed header
+            const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
+            
+            window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+            // close nav on mobile after clicking link
+            if(nav.classList.contains('open')) {
+              nav.classList.remove('open');
+              document.querySelector('.nav-toggle').setAttribute('aria-expanded', false);
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
